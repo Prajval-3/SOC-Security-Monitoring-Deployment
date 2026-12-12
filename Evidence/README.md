@@ -1,50 +1,52 @@
 # Evidence Repository — Screenshot Upload Guide
 
-This is the **single central evidence location** for the project. Keep one evidence folder here and group screenshots by technology. Do not create duplicate evidence folders beside each README.
+This is the **one central Evidence folder** for the entire project. Upload every sanitized screenshot and diagram directly into this folder. **Do not create any folders inside Evidence.**
 
 ## Folder structure
 
 ```text
-Evidence/
-├── Wazuh/
-├── Suricata/
-├── Sysmon/
-├── FIM/
-├── Nmap/
-├── Jira/
-└── Architecture/
+SOC-Security-Monitoring-Deployment/
+└── Evidence/
+    ├── README.md
+    ├── wazuh-connected-agents.png
+    ├── suricata-eve-alert.png
+    ├── sysmon-process-creation-event.png
+    ├── fim-file-added-event.png
+    ├── nmap-scan-output.png
+    ├── jira-wazuh-alert-ticket.png
+    └── architecture-diagram.png
 ```
 
-## What belongs where?
+The image names above are examples, not files already uploaded. Keep all screenshot originals directly in `Evidence/`, using clear descriptive filenames.
 
-| Folder | Evidence to place here |
+## Suggested screenshot names
+
+| Technology | Example filename |
 |---|---|
-| `Wazuh/` | Ubuntu manager/dashboard, connected Windows/Kali agents, alert searches |
-| `Suricata/` | Kali sensor status/configuration, Suricata logs, matching Wazuh alerts |
-| `Sysmon/` | Sysmon service/configuration, Windows Operational event, matching Wazuh/Jira alert |
-| `FIM/` | Syscheck configuration, monitored paths, test file changes, Wazuh FIM events |
-| `Nmap/` | Authorized scan output and corresponding Suricata/Wazuh detection |
-| `Jira/` | Sanitized Jira issue, alert details, safe integration configuration/script excerpt |
-| `Architecture/` | Final verified topology diagram, if supplied as an image |
+| Wazuh | `wazuh-connected-agents.png`, `wazuh-alert-dashboard.png` |
+| Suricata | `suricata-service-status.png`, `suricata-eve-alert.png` |
+| Sysmon | `sysmon-service-status.png`, `sysmon-process-creation-event.png` |
+| FIM | `fim-monitored-path-config.png`, `fim-file-added-event.png` |
+| Nmap | `nmap-scan-output.png`, `nmap-detected-alert.png` |
+| Jira | `jira-wazuh-alert-ticket.png`, `jira-integration-test-issue.png` |
+| Architecture | `architecture-diagram.png` |
 
-## Naming convention
+## Displaying evidence in technology READMEs
 
-Use lowercase descriptive names, for example `wazuh-connected-agents.png`, `suricata-eve-alert.png`, `sysmon-process-creation-event.png`, `fim-file-added-event.png`, `nmap-scan-output.png`, and `jira-wazuh-alert-ticket.png`.
-
-## Mandatory security review
-
-Never upload API-token creation dialogs, API tokens, passwords, private keys, session cookies, authorization headers, raw scripts containing real credentials, or private account details. Redact secrets in the image itself before upload. If a real token was exposed, revoke/rotate it.
-
-## How README images work
-
-The original image is stored once in this folder. A technology README can display it with a relative link such as:
+A technology README can display an image stored here by using a relative path. For example:
 
 ```markdown
-![Connected Wazuh agents](../Evidence/Wazuh/wazuh-connected-agents.png)
+![Connected Wazuh agents](../Evidence/wazuh-connected-agents.png)
 ```
 
-This displays the same file; it does not make a duplicate. Each README will show selected high-value images near the relevant explanation, while the Evidence folder retains the full sanitized set.
+This embeds the same image; it does not create another copy. The original screenshot stays directly inside this single Evidence folder.
+
+## Security review before upload
+
+Never upload API-token creation dialogs, API tokens, passwords, private keys, session cookies, authorization headers, raw scripts containing real credentials, or private account details. Redact secrets in the image itself before upload. If a real token was exposed, revoke or rotate it.
+
+Review screenshots for personal email addresses, private tenant/account details, and sensitive network information. Keep only details necessary to explain the lab.
 
 ## Status
 
-These are upload destinations, not proof that images have already been uploaded. Add only genuine screenshots from the lab and update links after upload.
+This folder is the upload destination. Add only genuine screenshots from the lab. README image links should be added after the corresponding screenshot has actually been uploaded.
