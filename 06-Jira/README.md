@@ -113,4 +113,4 @@ The integration demonstrates how alert JSON can be transformed into a ticketing 
 
 ## 21. Evidence gallery
 
-Store only sanitized Jira issue views, Wazuh integration configuration with secrets removed, and safe script excerpts in `Evidence/Jira/`. **Never upload the API-token creation dialog, the actual token, or an unredacted raw script containing authentication data.**
+Store only sanitized Jira issue views, Wazuh integration configuration with secrets removed, and safe script excerpts in `Evidence/`. **Never upload the API-token creation dialog, the actual token, or an unredacted raw script containing authentication data.**
