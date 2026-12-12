@@ -106,4 +106,4 @@ The lab demonstrates Syscheck configuration concepts, file-change monitoring, da
 
 ## 21. Evidence gallery
 
-Store sanitized FIM configuration, monitored path, file test and Wazuh alert screenshots in `Evidence/FIM/`. Keep the configuration view free of secrets and personal paths where possible.
+Store sanitized FIM configuration, monitored path, file test and Wazuh alert screenshots in `Evidence/`. Keep the configuration view free of secrets and personal paths where possible.
