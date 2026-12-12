@@ -1,36 +1,100 @@
-# 03 — Sysmon Windows Telemetry
+# 03 — Microsoft Sysmon Windows Telemetry
 
-## Purpose
+## 1. Project overview
 
-Microsoft Sysmon is a Windows system service and driver that records detailed system activity in the Windows event log. It can provide security-relevant telemetry such as process creation, network connections, file creation, and other configured event types. It is commonly used with a SIEM to help analysts investigate endpoint behavior.
+This section explains how Sysmon enriches Windows endpoint monitoring and how Sysmon-related activity can be investigated through Wazuh and ticketing workflows. A Sysmon Event ID 1 process-creation alert was visible in Jira in the provided lab context. Full configuration details should be added only after reviewing the final screenshots.
 
-## Lab workflow
+## 2. Introduction
 
-Sysmon was part of the Windows monitoring work in this lab. Evidence from the Jira queue shows Wazuh alerts titled **“Sysmon - Event 1: Process creation”**, including a work item whose description identifies rule ID 100503 and alert level 10. This confirms that at least one Sysmon-related process-creation alert reached the Jira workflow.
+System Monitor (Sysmon), part of Microsoft Sysinternals, is a Windows system service and driver that records detailed system activity to the Windows Event Log. It is commonly used to provide endpoint telemetry for SIEM and threat-hunting workflows.
 
-The complete Sysmon configuration, event-channel collection settings, and exact Windows agent mapping should be added from the corresponding sanitized screenshots/configuration before claiming every Sysmon event type is being collected.
+## 3. Problem statement
 
-## Event 1 — Process creation
+Basic Windows logs may not provide the process-level detail needed to reconstruct suspicious activity. Sysmon can record richer context such as process creation, hashes, parent process, network connections and selected file or registry events when enabled by configuration.
 
-Sysmon Event ID 1 records process creation. Depending on the configuration and available event fields, an analyst can examine details such as the process image, command line, parent process, user, and process identifiers. These fields help establish what ran, who started it, and what launched it.
+## 4. Technical theory — internal working
 
-A process-creation event is not inherently malicious. Analysts look for suspicious command lines, unusual parent-child relationships, unexpected execution paths, unusual user context, and correlation with other telemetry.
+Sysmon's driver observes selected system activity and the service writes configured events to the Microsoft-Windows-Sysmon/Operational event channel. Event IDs represent event categories. For example, Event ID 1 records process creation and may include image path, command line, user, hashes, process GUID and parent-process details. Event ID 3 records network connections when enabled. Other event types cover drivers, image loads, file creation, registry activity and more.
 
-## Lab evidence
+Sysmon does not decide by itself that an event is malicious. A SIEM or analyst interprets event fields, correlates behavior and applies detection logic. A carefully maintained configuration is essential because collecting everything can create excessive volume while collecting too little creates blind spots.
 
-- Jira work item titled “Wazuh Alert: Sysmon - Event 1: Process creation”.
-- The visible alert description included rule ID 100503 and level 10.
-- Other Jira queue examples included Windows command-shell and suspicious command-shell execution alerts.
+## 5. Architecture and environment
 
-## SOC investigation checklist
+The lab includes a Windows endpoint/agent and an Ubuntu-hosted Wazuh manager. Jira displayed a Wazuh alert described as Sysmon Event 1 process creation (rule ID 100503 was visible in the previously shared Jira context). Confirm the precise Windows host, agent ID, Sysmon version and collection configuration from final evidence.
 
-1. Identify the endpoint and user.
-2. Review process image and full command line when available.
-3. Check the parent process and process relationship.
-4. Establish whether the execution was expected and authorized.
-5. Correlate with other Windows and network events.
-6. Record findings and escalation decision in the ticket.
+## 6. Deployment and validation status
 
-## Evidence to attach
+Sysmon-related process-creation telemetry reached the Wazuh/Jira workflow. This supports documenting an observed alert. It does not yet establish every Sysmon event type was enabled or every Windows endpoint was fully monitored.
 
-Add sanitized screenshots of Sysmon installation/configuration, the relevant Windows event, Wazuh alert details, and the corresponding Jira ticket. Never publish personal account details or secrets.
+## 7. Configuration concepts
+
+Sysmon configuration controls which event types are included or excluded and can filter by process, path, user, image or other event properties. A known community configuration may be a starting point, but it must be reviewed and tailored. Wazuh must be configured to collect the correct Windows event channel; merely installing Sysmon does not guarantee SIEM ingestion.
+
+## 8. Commands and queries
+
+Common Windows examples (run in an elevated PowerShell session where required):
+
+| Example | Purpose |
+|---|---|
+| `Get-Service Sysmon*` | Check whether a Sysmon service is registered/running |
+| `Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 20` | Read recent Sysmon operational events |
+| `wevtutil qe Microsoft-Windows-Sysmon/Operational /c:10 /rd:true /f:text` | Query recent events using Windows Event Utility |
+
+These are standard examples, not a claim that each command was run in the user's recorded lab. Sysmon installation/update command syntax depends on the executable name and selected configuration file.
+
+## 9. Event collection and transport
+
+The Windows event channel is the source. The Wazuh agent's event-channel collection configuration determines whether relevant events are read and forwarded. Manager-side decoders and rules then determine how events are parsed and alerted. Validate the source channel, agent configuration, agent connectivity and dashboard event before concluding that collection works.
+
+## 10. Log analysis
+
+For process creation, useful fields include image, command line, user, process GUID, process ID, parent image, parent command line and hashes when available. Analysts should consider whether the parent-child relationship is expected, whether the binary path is trusted, and whether the command line is consistent with the user's activity.
+
+## 11. Detection logic
+
+Useful detections may identify unusual parent-child combinations, execution from temporary or user-writable directories, suspicious scripting engines, encoded commands, unexpected administrative utilities or processes communicating externally. Detection quality depends on baseline, event coverage and contextual enrichment.
+
+## 12. Practical implementation
+
+The available Jira evidence showed a Wazuh alert identified as Sysmon Event 1 process creation, with rule ID 100503 and an endpoint agent. This confirms a process-creation-related alert reached the ticketing view. Exact process path, command line and Sysmon configuration should be documented only from a sanitized original event screenshot.
+
+## 13. Results and observations
+
+A Sysmon-related alert was visible among Jira work items. This is useful evidence of event-to-case workflow. It is not sufficient on its own to claim complete Sysmon coverage or a particular malicious process was detected.
+
+## 14. Enterprise applications
+
+SOC teams use Sysmon to investigate suspicious process trees, script execution, persistence, lateral movement, suspicious binaries and unusual network behavior. It is particularly valuable when combined with identity, EDR, firewall, DNS and SIEM telemetry.
+
+## 15. Real-world scenarios
+
+- Office software launches a command interpreter: review parent process, command line, user and document context.
+- A process executes from a temporary directory: check file hash, signature, prevalence and related network activity.
+- An unusual service or driver loads: validate change records and compare with endpoint baseline.
+
+## 16. SOC Analyst L1 workflow
+
+Confirm host/user/time; inspect event ID and process fields; validate parent-child relationship; check hash and file path; search nearby events for network, file or authentication activity; determine whether activity is authorized; preserve event identifiers and escalate suspicious behavior.
+
+## 17. Troubleshooting
+
+- **No Sysmon events:** check service state, event channel and configuration filters.
+- **Events exist locally but not in Wazuh:** check agent event-channel configuration, agent logs and connectivity.
+- **Missing fields:** inspect event version and configuration; not all event types contain identical fields.
+- **High event volume:** tune configuration carefully and document excluded event types.
+
+## 18. Security best practices
+
+Use a maintained and reviewed configuration, protect event logs, restrict administrative access, monitor service health, synchronize time and avoid publishing usernames, command lines or internal host details that expose sensitive information.
+
+## 19. Limitations and improvements
+
+Sysmon is telemetry, not a complete endpoint prevention product. It can be bypassed or misconfigured and generates noise if poorly tuned. Next steps include recording the actual Sysmon configuration, validating event-channel collection in Wazuh, capturing a sanitized Event ID 1 example and testing benign process scenarios.
+
+## 20. Learning outcomes
+
+This work connects Windows process telemetry to SIEM alerting and case management. It highlights why event context and process ancestry matter during endpoint triage.
+
+## 21. Evidence gallery
+
+Store sanitized Sysmon configuration, Operational log, Wazuh event and Jira alert screenshots in `Evidence/Sysmon/`. Remove private usernames, tokens, tenant details and sensitive command-line arguments before upload.
