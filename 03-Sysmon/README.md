@@ -97,4 +97,4 @@ This work connects Windows process telemetry to SIEM alerting and case managemen
 
 ## 21. Evidence gallery
 
-Store sanitized Sysmon configuration, Operational log, Wazuh event and Jira alert screenshots in `Evidence/Sysmon/`. Remove private usernames, tokens, tenant details and sensitive command-line arguments before upload.
+Store sanitized Sysmon configuration, Operational log, Wazuh event and Jira alert screenshots in `Evidence/`. Remove private usernames, tokens, tenant details and sensitive command-line arguments before upload.
