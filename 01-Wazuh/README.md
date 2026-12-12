@@ -125,4 +125,4 @@ This work demonstrates the relationship between agents, a central manager, rule-
 
 ## 21. Evidence gallery
 
-Place sanitized Wazuh screenshots in the repository's central `Evidence/Wazuh/` folder. Once uploaded, link selected images here using relative paths. Do not upload API tokens, passwords, private keys or unredacted personal information.
+Place sanitized Wazuh screenshots in the repository's central `Evidence/` folder. Once uploaded, link selected images here using relative paths. Do not upload API tokens, passwords, private keys or unredacted personal information.
