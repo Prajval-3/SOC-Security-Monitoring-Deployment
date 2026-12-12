@@ -103,4 +103,4 @@ This lab links network reconnaissance concepts to IDS visibility and SIEM invest
 
 ## 21. Evidence gallery
 
-Store sanitized Nmap command/output and corresponding Suricata/Wazuh event screenshots in `Evidence/Nmap/`. Redact public or sensitive IP addresses and any unrelated network details.
+Store sanitized Nmap command/output and corresponding Suricata/Wazuh event screenshots in `Evidence/`. Redact public or sensitive IP addresses and any unrelated network details.
