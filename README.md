@@ -1,75 +1,82 @@
-# SOC Security Monitoring Deployment
+# SOC Security Monitoring & Deployment Lab
 
-A hands-on security monitoring environment built around Wazuh, Suricata, Sysmon, File Integrity Monitoring (FIM), Nmap testing, and Jira Service Management alert handling.
+[![Platform](https://img.shields.io/badge/Platform-Home%20Lab-blue)]() [![Focus](https://img.shields.io/badge/Focus-SOC%20Monitoring-red)]() [![Tools](https://img.shields.io/badge/Tools-Wazuh%20%7C%20Suricata%20%7C%20Sysmon%20%7C%20Jira-informational)]()
 
-This repository documents the deployment, configuration, validation, and investigation work carried out in a virtual lab. It is intended as a practical learning portfolio for Security Operations Center (SOC) workflows, especially entry-level alert monitoring and triage.
+A documented, multi-component security monitoring lab demonstrating how endpoint telemetry, network detection, file integrity monitoring, controlled reconnaissance testing, SIEM analysis, and incident-workflow ticketing fit together.
 
-## Project status
+> **Evidence standard:** This repository distinguishes verified lab observations from general technical explanation. A tool's capabilities described below do not imply every capability was configured or tested in this lab. Screenshots will be added to the relevant evidence locations after review and sanitization.
 
-This is a work-in-progress portfolio. The sections below distinguish work supported by the evidence collected so far from items that still need additional validation or documentation.
+## Project at a glance
 
-| Component | Current evidence/status |
-|---|---|
-| Wazuh SIEM | Manager/dashboard deployed on Ubuntu; Windows and Kali Linux agents have been connected in the lab. |
-| Suricata NIDS | Deployed on the Kali Linux agent; Suricata events have been viewed in Wazuh. |
-| Sysmon | Windows event collection has been configured/tested; Sysmon process-creation alerts have reached Jira. |
-| File Integrity Monitoring | Syscheck configuration and file add/delete events are visible in Wazuh for the Linux agent. |
-| Nmap validation | Nmap has been used from Kali Linux as a controlled lab test. Detection details are documented alongside the relevant network-monitoring evidence. |
-| Jira Service Management | Wazuh-to-Jira integration has created work items; examples include Sysmon and Windows command-shell alerts. |
+| Component | Security purpose | Lab role / current evidence |
+|---|---|---|
+| Wazuh | Central endpoint security monitoring, rule analysis and alert search | Manager/dashboard on Ubuntu VM; Windows and Kali agents have been connected |
+| Suricata | Network IDS inspection and event generation | Deployed on Kali Linux agent; Suricata-related events were searched in Wazuh |
+| Sysmon | Detailed Windows host telemetry | Sysmon-related process-creation alert was visible in Jira; exact config/event collection details should be confirmed from final screenshots |
+| FIM / Syscheck | Detect file and directory changes | Kali agent monitoring produced file add/delete events in Wazuh |
+| Nmap | Authorized host/service discovery and controlled test traffic | Used in the lab to generate activity; Suricata-related Wazuh events were observed |
+| Jira Service Management | Track alerts as work items | Custom Wazuh integration created a test Jira issue; Wazuh alerts were also visible in Jira |
 
-## Lab overview
+## Lab environment
 
-The lab uses a Windows 11 host with virtual machines for Ubuntu and Kali Linux.
+- Host: Windows 11
+- Virtualization: Oracle VirtualBox
+- Virtual machines: Ubuntu (Wazuh manager/dashboard) and Kali Linux (Wazuh agent, Suricata sensor and controlled Nmap activity)
+- Additional endpoint: Windows agent / Sysmon telemetry
+- Case-management destination: Jira Service Management
 
-- **Ubuntu:** Wazuh manager and dashboard.
-- **Kali Linux:** Wazuh agent and Suricata sensor; used for authorized lab-side Nmap testing and FIM tests.
-- **Windows 11:** endpoint used for Windows monitoring and Sysmon event collection.
-- **Jira Service Management:** receives selected Wazuh alerts as work items for triage and tracking.
+The exact network mode, IP addresses, sensor interface, and full agent-to-manager path must be recorded from the final environment screenshots rather than assumed.
 
-The exact IP addresses, network mode, and final traffic paths will be recorded in the architecture document only after checking the corresponding configuration evidence. No credentials, API tokens, or private keys belong in this public repository.
+## End-to-end monitoring concept
+
+1. Endpoints and sensors produce security telemetry.
+2. Wazuh agents collect supported endpoint events and forward them to the Wazuh manager.
+3. Suricata inspects traffic visible to its sensor interface and writes event records (commonly EVE JSON when configured).
+4. Wazuh decoders and rules interpret incoming supported events and create alerts.
+5. An analyst searches, validates, triages, and investigates the alert in the Wazuh dashboard.
+6. The custom Jira integration can turn qualifying Wazuh alerts into trackable tickets for assignment and follow-up.
+
+This is a logical workflow. The exact ingestion route for each data source is described in its own section and must be checked against the actual configuration before being treated as a verified deployment detail.
 
 ## Repository map
 
-- [Architecture](Architecture/README.md) — lab components and event flow.
-- [01 — Wazuh SIEM](01-Wazuh/README.md) — manager, agents, alert search, and SIEM role.
-- [02 — Suricata NIDS](02-Suricata/README.md) — network detection and Wazuh event visibility.
-- [03 — Sysmon](03-Sysmon/README.md) — Windows telemetry and process-creation monitoring.
-- [04 — File Integrity Monitoring](04-FIM/README.md) — syscheck configuration and file-change validation.
-- [05 — Nmap Testing](05-Nmap/README.md) — controlled network scanning as a detection test.
-- [06 — Jira Integration](06-Jira/README.md) — Wazuh alert forwarding and Jira work-item tracking.
-- [Reports](Reports/README.md) — investigation notes and evidence index.
+| Path | Contents |
+|---|---|
+| `01-Wazuh/` | SIEM architecture, manager/agent concepts, event analysis and lab observations |
+| `02-Suricata/` | Network IDS theory, sensor workflow, event fields and Wazuh visibility |
+| `03-Sysmon/` | Windows telemetry, event interpretation and SIEM investigation |
+| `04-FIM/` | Syscheck configuration concepts, file-change detection and validation |
+| `05-Nmap/` | Authorized reconnaissance concepts and detection validation |
+| `06-Jira/` | Wazuh-to-Jira integration design, API workflow and safe credential handling |
+| `Architecture/` | Lab topology and data-flow explanation |
+| `Reports/` | Evidence-based validation and investigation write-ups |
+| `Evidence/` | Central screenshot repository, grouped by technology |
 
-## How the monitoring workflow fits together
+## How to read this portfolio
 
-1. Endpoint and network-monitoring components generate security telemetry.
-2. Wazuh agents collect configured endpoint logs and forward events to the Wazuh manager.
-3. Wazuh decodes and evaluates incoming events against its rules, creating alerts when rule conditions are met.
-4. The analyst reviews alert details such as timestamp, agent, rule ID, severity level, description, and supporting log data.
-5. Selected alerts are forwarded to Jira Service Management so they can be tracked as work items.
+Start with the architecture, then read each tool's README. Each technical document covers the security problem, internal working, architecture, lab implementation, configuration concepts, commands or query examples, telemetry, detection logic, observed results, enterprise use, SOC L1 workflow, troubleshooting, hardening, limitations and learning outcomes.
 
-Suricata contributes network intrusion-detection events. Sysmon contributes detailed Windows process and system activity. FIM contributes file and directory change events. Nmap is used as a controlled test activity to generate network traffic and validate monitoring visibility.
+Examples are clearly labelled as examples. Replace no example with a claim of completed work unless it matches the actual lab and evidence.
 
-## SOC analyst relevance
+## Practical work vs. technical knowledge
 
-This lab demonstrates practical exposure to:
+**Observed in this lab (based on available user-provided evidence and prior validation):**
+- Wazuh manager/dashboard hosted on Ubuntu; Windows and Kali agents connected.
+- Suricata deployed on the Kali Linux agent; Suricata events were queried in Wazuh using `rule.groups:suricata`.
+- Wazuh Syscheck events were queried with `rule.groups:syscheck` and `agent.id:002`; observed file additions and deletions included `demo5.txt`, `demo2.txt`, `malware2.sh`, and temporary-file events.
+- Wazuh custom integration named `custom-jira` was tested and created Jira issue `OPS-1`; Jira also displayed Wazuh alert tickets, including a Sysmon process-creation event.
+- Nmap activity was used as controlled lab traffic and related Suricata events were observed.
 
-- Reviewing SIEM events and filtering alerts by rule group and agent.
-- Understanding endpoint telemetry from Windows and Linux systems.
-- Recognizing network-monitoring events and validating sensor-to-SIEM visibility.
-- Reviewing file-integrity events for unexpected file creation or deletion.
-- Reading alert fields and relating them to the monitored endpoint.
-- Sending selected alerts into an incident/work-item tracking workflow.
-- Documenting observations, validation steps, and limitations without treating every alert as a confirmed incident.
+**Not claimed as fully verified yet:** exact network topology/IPs, all Sysmon event-channel and configuration details, complete rule-tuning coverage, production-grade high availability, and a full end-to-end alert lifecycle with documented analyst closure.
 
-## Evidence and documentation standard
+## Safety, privacy and authorization
 
-Each component page explains its purpose, how it works, the lab implementation, validation performed, observed results, and relevance to SOC operations. Screenshots will be added to the relevant evidence locations after they are checked for secrets and unnecessary personal information.
+- Only scan systems for which you have explicit authorization.
+- Do not publish API tokens, passwords, private email addresses, tenant secrets, session cookies, or unredacted credential dialogs.
+- Use placeholders such as `JIRA_BASE_URL`, `JIRA_USER_EMAIL`, and `JIRA_API_TOKEN` in public examples.
+- Do not commit secrets to Git. Rotate any credential that may have been exposed.
+- Sanitize screenshots before uploading; check browser bars, URLs, usernames, IPs, tokens, and notification previews.
 
-**Security note:** This is a learning lab, not a production deployment. All scanning and testing must remain within systems and networks the lab owner is authorized to assess. API tokens, passwords, email credentials, private IP details not needed for explanation, and other secrets must be redacted.
+## Disclaimer
 
-## Next documentation improvements
-
-- Add sanitized screenshots for each validated step.
-- Record verified versions, network mode, and non-sensitive topology details.
-- Add a detailed alert investigation report with the actual event fields.
-- Record troubleshooting steps and any remaining configuration limitations.
+This is an educational home lab, not a production SOC deployment or a claim of professional operational experience. The purpose is to demonstrate understanding, practical experimentation, evidence-based investigation, and responsible documentation.
