@@ -1,12 +1,16 @@
-# Reports and Investigation Notes
+# Investigation and Validation Reports
 
-This folder will hold concise, evidence-backed reports for practical validation exercises.
+Reports convert an alert or screenshot into a repeatable technical record. Each report should state objective, authorized scope, environment, exact action, observed evidence, interpretation, limitations and next steps.
 
-## Planned reports
+## Available reports
 
-- **FIM validation:** observed file additions/deletions, relevant Syscheck configuration, Wazuh filters, and analyst interpretation.
-- **Suricata/Nmap validation:** authorized test context, exact scan evidence, Suricata event, and corresponding Wazuh event.
-- **Sysmon process creation:** Windows event context, Wazuh rule/alert details, and Jira work item.
-- **Jira integration validation:** test issue, alert fields transferred, successful/failed behavior, and credential-handling safeguards.
+- [FIM validation](FIM-validation.md) — observed Syscheck file-change events on the Kali Linux agent.
+- [Jira integration validation](Jira-integration-validation.md) — custom Wazuh integration and confirmed test issue creation.
 
-Each report should include objective, environment, steps performed, observed output, analysis, limitations, and evidence references. Only results actually observed in the lab should be reported.
+## Planned report
+
+- Suricata/Nmap detection validation — add after reviewing the exact scan screenshot, target scope, timestamp and matching Suricata/Wazuh event. Do not reconstruct command details from memory.
+
+## Report quality standard
+
+Separate observed facts from interpretation. Include exact timestamps and commands only when visible in retained evidence. Redact credentials and unnecessary personal/network details. Explain what the result proves and what it does not prove.
