@@ -50,7 +50,7 @@ This is a logical workflow. The exact ingestion route for each data source is de
 | `06-Jira/` | Wazuh-to-Jira integration design, API workflow and safe credential handling |
 | `Architecture/` | Lab topology and data-flow explanation |
 | `Reports/` | Evidence-based validation and investigation write-ups |
-| `Evidence/` | Central screenshot repository, grouped by technology |
+| `Evidence/` | Central screenshot repository; all evidence files are stored directly in this folder |
 
 ## How to read this portfolio
 
