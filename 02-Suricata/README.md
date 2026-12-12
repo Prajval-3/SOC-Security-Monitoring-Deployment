@@ -106,4 +106,4 @@ The lab illustrates the difference between endpoint and network telemetry, the i
 
 ## 21. Evidence gallery
 
-Store sanitized Suricata service/configuration/log screenshots in `Evidence/Suricata/`. Link the most useful sensor status and Wazuh alert screenshots here after upload. Redact private IPs if they reveal sensitive home-network details.
+Store sanitized Suricata service/configuration/log screenshots in `Evidence/`. Link the most useful sensor status and Wazuh alert screenshots here after upload. Redact private IPs if they reveal sensitive home-network details.
