@@ -1,56 +1,41 @@
-# FIM Validation — Syscheck Events in Wazuh
+# FIM Validation — Wazuh Syscheck Events
 
 ## Objective
+Validate that Wazuh Syscheck on the Kali Linux agent reports file-system changes and makes events searchable in the dashboard.
 
-Validate that Wazuh File Integrity Monitoring (Syscheck) on the Kali Linux agent detects file-system changes in configured paths and makes those events searchable in the Wazuh dashboard.
+## Environment
+- Wazuh manager/dashboard: Ubuntu VM.
+- Monitored endpoint: Kali Linux Wazuh agent.
+- Agent shown: `Linux1`; dashboard filter used `agent.id:002`.
 
-## Environment and configuration evidence
+## Configuration observations
+The available configuration screenshot showed Syscheck enabled (`<disabled>no</disabled>`), frequency `43200` seconds (12 hours), scan-on-start enabled, alert-new-files enabled, monitored paths including a Desktop directory and `/var/www`, and real-time monitoring for a lab directory. Confirm exact path spelling/options from the final sanitized screenshot before treating this as a complete configuration export.
 
-- Agent displayed in the Wazuh dashboard: `Linux1`.
-- Agent ID shown in the dashboard filter: `002`.
-- Configuration file edited on the Kali Linux agent: `/var/ossec/etc/ossec.conf`.
-- Syscheck was enabled (`<disabled>no</disabled>)).
-- Scan frequency shown: `43200` seconds (12 hours).
-- Scan-on-start and new-file alerting were enabled in the captured configuration.
-- The captured monitored directories included a lab FIM folder under the user's Desktop and `/var/www`.
-
-## Dashboard filter
-
-The dashboard was filtered with:
-
+## Validation query
 ```text
 rule.groups:syscheck
 agent.id:002
 ```
 
-The captured dashboard showed 500 hits in the selected Last 24 hours view.
-
-## Observed events
-
-Visible rows included events described as “File added to the system” for:
-
-- `/home/prajval/Desktop/fim/demo5.txt`
-- `/home/prajval/Desktop/fim/demo2.txt`
-- `/home/prajval/Desktop/fim/malware2.sh`
-
-The table also showed temporary-file add/delete events. The event types included `added` and `deleted`, with corresponding Syscheck rule IDs visible in the dashboard.
+## Observed results
+The selected dashboard time range showed Syscheck events, including additions for `demo5.txt`, `demo2.txt`, and `malware2.sh`, plus temporary-file add/delete activity. The previously viewed result page displayed 500 hits; this is time-range-dependent, not a fixed system metric.
 
 ## Analysis
+The events indicate that changes in monitored paths were detected and represented in Wazuh. A filename such as `malware2.sh` does not prove malware. An analyst should inspect content/hash, owner, permissions, timestamp, process activity and authorization/change records.
 
-The observed add/delete records indicate that Syscheck generated file-integrity events for the monitored Linux agent and that those events were searchable in Wazuh. This validates the basic collection and visibility path for the demonstrated tests.
+## What this validates
+- Syscheck was enabled in the shown configuration.
+- The dashboard received searchable Syscheck events for the selected agent.
+- File additions and deletions appeared in the event view.
 
-A filename such as `malware2.sh` does not, by itself, prove that the file is malicious. An analyst would inspect the file contents, hash, owner, permissions, creation time, process/user context, and whether the change was expected.
+## What it does not validate
+- That every filesystem path was monitored.
+- That every change was detected in real time.
+- That any observed file was malicious.
+- That all event types or production-scale performance were tested.
 
-## SOC application
-
-In a production environment, FIM can help identify unexpected changes to critical configuration files, web content, application binaries, and system directories. A SOC analyst checks whether the change maps to an approved change request or deployment. Unexpected changes should be correlated with authentication, process, and endpoint telemetry.
-
-## Limitations
-
-- The screenshot demonstrates events, not a full audit of every configured path.
-- The exact full Syscheck configuration and all ignore rules should be retained as sanitized evidence.
-- The captured 500-hit count reflects the dashboard's selected time range and filter at that moment; it is not a permanent total.
+## SOC L1 relevance
+A Level 1 analyst can identify unexpected changes, validate approved maintenance, correlate changes with user/process activity and escalate unexplained changes on sensitive systems.
 
 ## Evidence
-
-Add the redacted configuration and dashboard screenshots under `Evidence/FIM/` and link them here.
+Add sanitized configuration and dashboard screenshots under `Evidence/FIM/`.
