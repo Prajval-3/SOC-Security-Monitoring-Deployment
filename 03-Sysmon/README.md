@@ -95,26 +95,6 @@ Sysmon is telemetry, not a complete endpoint prevention product. It can be bypas
 
 This work connects Windows process telemetry to SIEM alerting and case management. It highlights why event context and process ancestry matter during endpoint triage.
 
-## 21. Evidence gallery
+## 21. Evidence and privacy
 
-The following original screenshots were selected from the integration evidence repository and copied into the central `Evidence/` folder:
-
-### Wazuh agent event-channel configuration
-
-![Wazuh Sysmon event-channel configuration](../Evidence/sysmon-wazuh-event-channel-config.png)
-
-The screenshot shows the `Microsoft-Windows-Sysmon/Operational` event channel configured in the Wazuh agent configuration.
-
-### Wazuh manager/rules update
-
-![Wazuh manager and rules update](../Evidence/sysmon-wazuh-manager-rules-update.png)
-
-The terminal output shows the Wazuh manager restarting successfully and reporting a healthy service after the rules update process.
-
-### Sysmon events in Wazuh Threat Hunting
-
-![Sysmon events in Wazuh Threat Hunting](../Evidence/sysmon-wazuh-threat-hunting-events.png)
-
-The screenshot shows Sysmon events in the Wazuh Threat Hunting interface, including Event ID 1 process-creation entries. The event list is evidence of visibility, not proof that every event represents malicious activity.
-
-Additional screenshots should be added only after checking them for personal identifiers, internal network details and credentials.
+Published evidence includes the Wazuh manager/rules update and Sysmon events visible in Wazuh Threat Hunting. The configuration screenshot was withheld because unrelated personal desktop tabs were visible. All published screenshots are stored in the central [`Evidence/`](../Evidence/README.md) folder.
