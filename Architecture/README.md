@@ -36,7 +36,28 @@ flowchart LR
 
 The exact agent IDs, IP addresses, adapter names, network mode and ports are intentionally not hardcoded here because they must match current screenshots/configuration.
 
-## 4. What happens to an event?
+## 4. Verified home-lab data flow
+
+The diagram summarizes components confirmed by screenshots and lab notes. It intentionally omits unverified IP addresses and detailed network-mode assumptions.
+
+```mermaid
+flowchart LR
+  subgraph VM["VirtualBox home lab"]
+    WIN["Windows 11 endpoint<br/>Wazuh agent + Sysmon"]
+    KALI["Kali Linux endpoint<br/>Wazuh agent + Suricata"]
+    UB["Ubuntu VM<br/>Wazuh manager and dashboard"]
+  end
+  WIN -->|"Endpoint telemetry"| UB
+  KALI -->|"Agent telemetry and Suricata events"| UB
+  KALI -->|"Controlled Nmap scan traffic"| SUR["Suricata sensor"]
+  SUR -->|"EVE JSON output"| KALI
+  UB -->|"Selected Wazuh alert JSON"| PY["Custom Python integration"]
+  PY -->|"Jira REST API"| JIRA["Jira Service Management<br/>Alert tickets"]
+```
+
+**Interpretation note:** Nmap and Suricata were run on the same Kali Linux lab VM, according to the lab notes. This is a logical data-flow summary, not a packet-level network topology.
+
+## 5. What happens to an event?
 
 1. **Generation:** a process starts, a file changes, or network traffic is observed.
 2. **Collection:** the endpoint agent or sensor records relevant telemetry.
@@ -47,7 +68,7 @@ The exact agent IDs, IP addresses, adapter names, network mode and ports are int
 7. **Triage:** an analyst checks source, destination, user, host, time, event details and surrounding activity.
 8. **Case management:** a qualifying alert may be sent to Jira for ownership, notes, status and follow-up.
 
-## 5. Trust boundaries and security considerations
+## 6. Trust boundaries and security considerations
 
 - Virtual-machine networking determines what traffic is visible and which systems can communicate.
 - An IDS can only inspect traffic that reaches its capture interface; switched, encrypted or off-path traffic may not be visible.
@@ -55,7 +76,7 @@ The exact agent IDs, IP addresses, adapter names, network mode and ports are int
 - The manager, indexer, dashboard and ticketing integration should be restricted to trusted users and networks.
 - Time synchronization matters: mismatched clocks make event correlation and incident timelines unreliable.
 
-## 6. Validation checklist
+## 7. Validation checklist
 
 - [ ] Record current VM names, operating systems and network mode.
 - [ ] Record manager and agent identities from the dashboard (redact private IPs if desired).
@@ -67,6 +88,6 @@ The exact agent IDs, IP addresses, adapter names, network mode and ports are int
 - [ ] Confirm Jira integration threshold and safe credential storage.
 - [ ] Add a final network diagram based only on verified values.
 
-## 7. Enterprise relevance
+## 8. Enterprise relevance
 
 The same separation of roles appears in enterprise environments: endpoint agents collect host events, network sensors add traffic context, a SIEM normalizes and correlates data, and case-management software tracks analyst action. Production environments add redundancy, access controls, change management, asset inventory, retention policies, alert tuning, and formal incident-response procedures.
