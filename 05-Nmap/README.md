@@ -103,4 +103,10 @@ This lab links network reconnaissance concepts to IDS visibility and SIEM invest
 
 ## 21. Evidence gallery
 
-Store sanitized Nmap command/output and corresponding Suricata/Wazuh event screenshots in `Evidence/`. Redact public or sensitive IP addresses and any unrelated network details.
+### Nmap SYN scan detected by Suricata and surfaced in Wazuh
+
+![Nmap SYN scan detection in Wazuh](../Evidence/nmap-suricata-wazuh-syn-scan-alert.png)
+
+The Wazuh Discover screenshot is filtered by `rule.groups:suricata` and shows the signature **NMAP SYN scan detected**. The event fields identify the Kali Linux agent (ID `002`) and show source/destination details for the lab traffic. The screenshot records the observed detection; it does not establish that every scan type or target would be detected.
+
+**Scope note:** Nmap and Suricata were run on the same Kali Linux lab VM, according to the lab notes. This is a controlled local experiment and is not equivalent to testing a separate network sensor against an independent attacker host.
