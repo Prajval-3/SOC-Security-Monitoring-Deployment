@@ -2,7 +2,7 @@
 
 ## 1. Project overview
 
-This section explains how Sysmon enriches Windows endpoint monitoring and how Sysmon-related activity can be investigated through Wazuh and ticketing workflows. A Sysmon Event ID 1 process-creation alert was visible in Jira in the provided lab context. Full configuration details should be added only after reviewing the final screenshots.
+This section documents the observed Sysmon-to-Wazuh lab workflow. The reviewed screenshots show the Wazuh agent configured to collect the `Microsoft-Windows-Sysmon/Operational` channel, a successful Wazuh manager/rules update, and Sysmon events visible in Wazuh Threat Hunting. A separate Sysmon-related process-creation ticket was also discussed in the Jira evidence context.
 
 ## 2. Introduction
 
@@ -89,7 +89,7 @@ Use a maintained and reviewed configuration, protect event logs, restrict admini
 
 ## 19. Limitations and improvements
 
-Sysmon is telemetry, not a complete endpoint prevention product. It can be bypassed or misconfigured and generates noise if poorly tuned. Next steps include recording the actual Sysmon configuration, validating event-channel collection in Wazuh, capturing a sanitized Event ID 1 example and testing benign process scenarios.
+Sysmon is telemetry, not a complete endpoint prevention product. It can be bypassed or misconfigured and generates noise if poorly tuned. Further improvements include documenting the full Sysmon configuration policy, capturing a sanitized detailed Event ID 1 event view, and testing additional benign process scenarios.
 
 ## 20. Learning outcomes
 
