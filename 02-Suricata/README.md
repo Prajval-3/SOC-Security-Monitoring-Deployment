@@ -104,18 +104,6 @@ A single VM sensor sees only traffic available to its interface. Encrypted paylo
 
 The lab illustrates the difference between endpoint and network telemetry, the importance of sensor visibility, signature-based detection, event output and SIEM-side investigation.
 
-## 21. Evidence gallery
+## 21. Evidence and privacy
 
-### Suricata EVE JSON statistics
-
-![Suricata EVE JSON statistics from the Kali Linux agent](../Evidence/suricata-eve-json-statistics.png)
-
-The terminal screenshot shows inspection of `/var/log/suricata/eve.json` and a Suricata statistics event. It demonstrates that EVE JSON output is being written; the statistics record itself is not an IDS detection alert.
-
-### Suricata network events visible in Wazuh
-
-![Suricata network events in Wazuh](../Evidence/suricata-wazuh-network-events.png)
-
-The Wazuh Discover view is filtered with `rule.groups:suricata` and shows nine events in the selected time range, including ICMP-related telemetry. Event counts are specific to this captured time window.
-
-The associated Nmap detection is documented in [the Nmap section](../05-Nmap/README.md).
+A Suricata EVE JSON statistics screenshot is available in the central [`Evidence/`](../Evidence/README.md) folder. Network-event screenshots containing private lab IP addresses have been withheld from the public repository. The technical validation is documented in [`Reports/Suricata-Nmap-detection-validation.md`](../Reports/Suricata-Nmap-detection-validation.md).
