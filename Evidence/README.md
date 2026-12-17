@@ -1,52 +1,34 @@
-# Evidence Repository — Screenshot Upload Guide
+# Evidence Repository
 
-This is the **one central Evidence folder** for the entire project. Upload every sanitized screenshot and diagram directly into this folder. **Do not create any folders inside Evidence.**
+All original evidence screenshots are stored directly in this single folder. There are no subfolders. Technology READMEs embed these same files using relative links; images are not duplicated.
 
-## Folder structure
+## Evidence inventory
 
-```text
-SOC-Security-Monitoring-Deployment/
-└── Evidence/
-    ├── README.md
-    ├── wazuh-connected-agents.png
-    ├── suricata-eve-alert.png
-    ├── sysmon-process-creation-event.png
-    ├── fim-file-added-event.png
-    ├── nmap-scan-output.png
-    ├── jira-wazuh-alert-ticket.png
-    └── architecture-diagram.png
-```
-
-The image names above are examples, not files already uploaded. Keep all screenshot originals directly in `Evidence/`, using clear descriptive filenames.
-
-## Suggested screenshot names
-
-| Technology | Example filename |
+| Area | Files |
 |---|---|
-| Wazuh | `wazuh-connected-agents.png`, `wazuh-alert-dashboard.png` |
-| Suricata | `suricata-service-status.png`, `suricata-eve-alert.png` |
+| Wazuh | `wazuh-two-active-agents-alert-overview.png`, `wazuh-windows-cis-assessment-results.png` |
+| Suricata | `suricata-eve-json-statistics.png`, `suricata-wazuh-network-events.png` |
 | Sysmon | `sysmon-wazuh-event-channel-config.png`, `sysmon-wazuh-manager-rules-update.png`, `sysmon-wazuh-threat-hunting-events.png` |
-| FIM | `fim-monitored-path-config.png`, `fim-file-added-event.png` |
-| Nmap | `nmap-scan-output.png`, `nmap-detected-alert.png` |
-| Jira | `jira-wazuh-integration-config-redacted.png` |
-| Architecture | `architecture-diagram.png` |
+| FIM | `fim-kali-agent-configuration.png`, `fim-wazuh-file-change-alerts.png` |
+| Nmap | `nmap-suricata-wazuh-syn-scan-alert.png` |
+| Jira | `jira-wazuh-integration-config-redacted.png`, `jira-test-issue-OPS-1.png`, `jira-wazuh-alert-ticket-queue.png`, `jira-sysmon-event1-ticket-details.png`, `jira-ticket-status-workflow.png` |
 
-## Displaying evidence in technology READMEs
+## Review notes
 
-A technology README can display an image stored here by using a relative path. For example:
+- The screenshots are genuine lab evidence copied from the user's integration repository.
+- Private RFC1918 addresses are visible in some network-event screenshots; these are lab-network addresses, not public routable addresses.
+- The user's own name is visible in Jira reporter fields and is retained as attribution at the user's direction.
+- No API-token creation dialog or credential-bearing Python script is included in the current evidence set.
+- The Windows endpoint hostname shown in inventory evidence is the user's own lab machine, as confirmed by the user. The screenshot with a hardware serial number is not included.
+
+## Displaying evidence
+
+Technology documentation embeds the original image with a relative link such as:
 
 ```markdown
-![Connected Wazuh agents](../Evidence/wazuh-connected-agents.png)
+![Wazuh alert overview](../Evidence/wazuh-two-active-agents-alert-overview.png)
 ```
 
-This embeds the same image; it does not create another copy. The original screenshot stays directly inside this single Evidence folder.
+## Security maintenance
 
-## Security review before upload
-
-Never upload API-token creation dialogs, API tokens, passwords, private keys, session cookies, authorization headers, raw scripts containing real credentials, or private account details. Redact secrets in the image itself before upload. If a real token was exposed, revoke or rotate it.
-
-Review screenshots for personal email addresses, private tenant/account details, and sensitive network information. Keep only details necessary to explain the lab.
-
-## Status
-
-This folder is the upload destination. Add only genuine screenshots from the lab. README image links should be added after the corresponding screenshot has actually been uploaded.
+Before adding further screenshots, review browser address bars, usernames, email addresses, IP addresses, tokens, passwords, cookies, and notification previews. Never commit credentials. If a credential was exposed, revoke or rotate it immediately.
