@@ -73,7 +73,7 @@ Examples are clearly labelled as examples. Replace no example with a claim of co
 
 ## Evidence highlights
 
-Selected screenshots are embedded in the technology READMEs and stored once in [`Evidence/`](Evidence/README.md). The evidence includes a two-active-agent Wazuh overview, a Windows CIS assessment baseline, Suricata EVE statistics and Wazuh network events, an Nmap SYN-scan detection, FIM configuration and file-change events, Sysmon event collection, and Jira ticketing evidence.
+Selected, reviewed screenshots are stored once in [`Evidence/`](Evidence/README.md) and embedded in the relevant technology READMEs. The currently published evidence includes Wazuh agent status and configuration-assessment views, Suricata EVE statistics, Sysmon event-search results, a Wazuh manager update, and FIM configuration. Screenshots containing account names, workspace identifiers, private network addresses, or unrelated personal desktop information have been withheld.
 
 ## Safety, privacy and authorization
 
@@ -81,7 +81,7 @@ Selected screenshots are embedded in the technology READMEs and stored once in [
 - Do not publish API tokens, passwords, private email addresses, tenant secrets, session cookies, or unredacted credential dialogs.
 - Use placeholders such as `JIRA_BASE_URL`, `JIRA_USER_EMAIL`, and `JIRA_API_TOKEN` in public examples.
 - Do not commit secrets to Git. Rotate any credential that may have been exposed.
-- Sanitize screenshots before uploading; check browser bars, URLs, usernames, IPs, tokens, and notification previews. A few selected screenshots intentionally retain the user's own name and private lab IP addresses; no API token or credential-bearing script is included in the current evidence set.
+- Sanitize screenshots before uploading; check browser bars, URLs, usernames, IPs, tokens, and notification previews. The published evidence set excludes screenshots containing personal account identifiers, private workspace addresses, private lab IP addresses, or unrelated desktop information. No API-token creation dialog or credential-bearing script is included.
 
 ## Disclaimer
 
