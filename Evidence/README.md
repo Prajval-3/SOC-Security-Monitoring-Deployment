@@ -28,7 +28,7 @@ The image names above are examples, not files already uploaded. Keep all screens
 | Sysmon | `sysmon-wazuh-event-channel-config.png`, `sysmon-wazuh-manager-rules-update.png`, `sysmon-wazuh-threat-hunting-events.png` |
 | FIM | `fim-monitored-path-config.png`, `fim-file-added-event.png` |
 | Nmap | `nmap-scan-output.png`, `nmap-detected-alert.png` |
-| Jira | `jira-wazuh-alert-ticket.png`, `jira-integration-test-issue.png` |
+| Jira | `jira-wazuh-integration-config-redacted.png`, `jira-python-integration-script-redacted.png` |
 | Architecture | `architecture-diagram.png` |
 
 ## Displaying evidence in technology READMEs

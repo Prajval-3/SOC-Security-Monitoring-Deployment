@@ -113,4 +113,14 @@ The integration demonstrates how alert JSON can be transformed into a ticketing 
 
 ## 21. Evidence gallery
 
-Store only sanitized Jira issue views, Wazuh integration configuration with secrets removed, and safe script excerpts in `Evidence/`. **Never upload the API-token creation dialog, the actual token, or an unredacted raw script containing authentication data.**
+### Wazuh custom Jira integration configuration (redacted)
+
+![Redacted Wazuh Jira integration configuration](../Evidence/jira-wazuh-integration-config-redacted.png)
+
+The screenshot shows the `custom-jira` integration block, JSON alert format and configured level threshold. The Jira workspace host is partially obscured. The API-token creation dialog and any unredacted credentials are intentionally excluded.
+
+### Python alert-to-Jira integration script (redacted)
+
+![Redacted Python integration script](../Evidence/jira-python-integration-script-redacted.png)
+
+The script excerpt shows the Python workflow: reading a Wazuh alert JSON file, building an issue description from alert fields, and submitting a Jira REST API request. Authentication values and account details are obscured in this screenshot. In a maintained implementation, credentials should be injected from a protected secret store or environment variables, never committed in source code.
