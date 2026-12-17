@@ -111,34 +111,6 @@ A basic create-issue script may not provide deduplication, retries, rate-limit h
 
 The integration demonstrates how alert JSON can be transformed into a ticketing workflow using Python and a REST API. It connects detection engineering to case management while highlighting secure credential handling and the need for analyst validation.
 
-## 21. Evidence gallery
+## 21. Evidence and privacy
 
-### Wazuh custom Jira integration configuration (redacted)
-
-![Redacted Wazuh Jira integration configuration](../Evidence/jira-wazuh-integration-config-redacted.png)
-
-The screenshot shows the `custom-jira` integration block, JSON alert format and configured level threshold. The API-token creation dialog and credential-bearing script are intentionally excluded.
-
-### Test issue created from Wazuh integration
-
-![Jira test issue OPS-1](../Evidence/jira-test-issue-OPS-1.png)
-
-The Jira queue shows issue `OPS-1`, titled **Test Jira API connection from Wazuh**, with status Open. The reporter name is retained as attribution to the user's own lab account.
-
-### Wazuh alert tickets in Jira
-
-![Jira queue containing Wazuh alert tickets](../Evidence/jira-wazuh-alert-ticket-queue.png)
-
-The captured queue includes Wazuh-generated work items, including a Sysmon Event ID 1 process-creation alert. This supports the observed alert-to-ticket workflow.
-
-### Sysmon Event ID 1 ticket details
-
-![Jira Sysmon process-creation ticket details](../Evidence/jira-sysmon-event1-ticket-details.png)
-
-The ticket view records rule ID `100503`, alert level `10`, agent name `Agent1` and agent ID `001`. These are the values visible in the screenshot.
-
-### Jira ticket status workflow
-
-![Jira ticket board showing workflow status](../Evidence/jira-ticket-status-workflow.png)
-
-The board shows a Wazuh Sysmon ticket in the **In Progress** column, demonstrating a status transition in the Jira work-management view. The screenshot does not show a completed closure in the Done column.
+The Jira integration test and alert-to-ticket workflow are documented above and in [`Reports/Jira-integration-validation.md`](../Reports/Jira-integration-validation.md). Jira screenshots are intentionally not published because they exposed the account holder's name and private Atlassian workspace identifier. The API-token creation dialog and credential-bearing Python script are also excluded.
