@@ -125,4 +125,14 @@ This work demonstrates the relationship between agents, a central manager, rule-
 
 ## 21. Evidence gallery
 
-Place sanitized Wazuh screenshots in the repository's central `Evidence/` folder. Once uploaded, link selected images here using relative paths. Do not upload API tokens, passwords, private keys or unredacted personal information.
+### Wazuh overview — two active agents
+
+![Wazuh overview showing two active agents and alert severity counts](../Evidence/wazuh-two-active-agents-alert-overview.png)
+
+The captured overview shows two active agents and the alert-severity summary for the selected dashboard period. This is a point-in-time lab snapshot, not a long-term availability or detection-rate metric.
+
+### Windows 11 configuration assessment
+
+![Wazuh CIS Windows 11 configuration assessment](../Evidence/wazuh-windows-cis-assessment-results.png)
+
+The screenshot shows a CIS Microsoft Windows 11 Enterprise Benchmark assessment with passed, failed and not-applicable checks. The displayed score is 26% for that captured assessment. This is a baseline finding, not evidence of full compliance; failed checks require review and remediation before any compliance claim.
