@@ -106,4 +106,16 @@ The lab illustrates the difference between endpoint and network telemetry, the i
 
 ## 21. Evidence gallery
 
-Store sanitized Suricata service/configuration/log screenshots in `Evidence/`. Link the most useful sensor status and Wazuh alert screenshots here after upload. Redact private IPs if they reveal sensitive home-network details.
+### Suricata EVE JSON statistics
+
+![Suricata EVE JSON statistics from the Kali Linux agent](../Evidence/suricata-eve-json-statistics.png)
+
+The terminal screenshot shows inspection of `/var/log/suricata/eve.json` and a Suricata statistics event. It demonstrates that EVE JSON output is being written; the statistics record itself is not an IDS detection alert.
+
+### Suricata network events visible in Wazuh
+
+![Suricata network events in Wazuh](../Evidence/suricata-wazuh-network-events.png)
+
+The Wazuh Discover view is filtered with `rule.groups:suricata` and shows nine events in the selected time range, including ICMP-related telemetry. Event counts are specific to this captured time window.
+
+The associated Nmap detection is documented in [the Nmap section](../05-Nmap/README.md).
