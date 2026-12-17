@@ -9,7 +9,7 @@ Validate that Wazuh Syscheck on the Kali Linux agent reports file-system changes
 - Agent shown: `Linux1`; dashboard filter used `agent.id:002`.
 
 ## Configuration observations
-The available configuration screenshot showed Syscheck enabled (`<disabled>no</disabled>`), frequency `43200` seconds (12 hours), scan-on-start enabled, alert-new-files enabled, monitored paths including a Desktop directory and `/var/www`, and real-time monitoring for a lab directory. Confirm exact path spelling/options from the final sanitized screenshot before treating this as a complete configuration export.
+The published lab configuration screenshot shows Syscheck enabled (`<disabled>no</disabled>`), frequency `43200` seconds (12 hours), scan-on-start enabled, alert-new-files enabled, and monitored paths including the Kali Linux lab directory and `/var/www`. A real-time monitoring option is shown for the lab directory. The separate Wazuh Events screenshot shows `rule.groups:syscheck` events for agent ID `002` (Linux1), including added and deleted files in the selected time range.
 
 ## Validation query
 ```text
