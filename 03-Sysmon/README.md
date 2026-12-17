@@ -24,7 +24,7 @@ The lab includes a Windows endpoint/agent and an Ubuntu-hosted Wazuh manager. Ji
 
 ## 6. Deployment and validation status
 
-Sysmon-related process-creation telemetry reached the Wazuh/Jira workflow. This supports documenting an observed alert. It does not yet establish every Sysmon event type was enabled or every Windows endpoint was fully monitored.
+The uploaded lab evidence shows the Wazuh agent configuration including the `Microsoft-Windows-Sysmon/Operational` event channel, a successful Wazuh manager/rules update, and Sysmon events visible in Wazuh Threat Hunting. The event list includes process-creation activity (Event ID 1) and other Sysmon event types. This confirms these observed stages in the lab; it does not establish that every Sysmon event type was enabled or every Windows endpoint was fully monitored.
 
 ## 7. Configuration concepts
 
@@ -56,11 +56,11 @@ Useful detections may identify unusual parent-child combinations, execution from
 
 ## 12. Practical implementation
 
-The available Jira evidence showed a Wazuh alert identified as Sysmon Event 1 process creation, with rule ID 100503 and an endpoint agent. This confirms a process-creation-related alert reached the ticketing view. Exact process path, command line and Sysmon configuration should be documented only from a sanitized original event screenshot.
+The screenshots show the Wazuh agent configuration with the `Microsoft-Windows-Sysmon/Operational` channel, a Wazuh manager/rules update completing successfully, and Sysmon events displayed in Wazuh Threat Hunting. The visible event list includes Event ID 1 process-creation entries. A separate Jira screenshot previously discussed showed a Sysmon-related ticket; its rule ID and ticket details should be documented in the Jira section using the corresponding sanitized evidence.
 
 ## 13. Results and observations
 
-A Sysmon-related alert was visible among Jira work items. This is useful evidence of event-to-case workflow. It is not sufficient on its own to claim complete Sysmon coverage or a particular malicious process was detected.
+The available Wazuh screenshot shows a populated Sysmon event list in Threat Hunting, including process-creation and other event categories. This supports the conclusion that Sysmon telemetry was visible to the Wazuh investigation interface in this lab. The screenshot does not by itself establish complete endpoint coverage or that any displayed process was malicious.
 
 ## 14. Enterprise applications
 
@@ -97,4 +97,24 @@ This work connects Windows process telemetry to SIEM alerting and case managemen
 
 ## 21. Evidence gallery
 
-Store sanitized Sysmon configuration, Operational log, Wazuh event and Jira alert screenshots in `Evidence/`. Remove private usernames, tokens, tenant details and sensitive command-line arguments before upload.
+The following original screenshots were selected from the integration evidence repository and copied into the central `Evidence/` folder:
+
+### Wazuh agent event-channel configuration
+
+![Wazuh Sysmon event-channel configuration](../Evidence/sysmon-wazuh-event-channel-config.png)
+
+The screenshot shows the `Microsoft-Windows-Sysmon/Operational` event channel configured in the Wazuh agent configuration.
+
+### Wazuh manager/rules update
+
+![Wazuh manager and rules update](../Evidence/sysmon-wazuh-manager-rules-update.png)
+
+The terminal output shows the Wazuh manager restarting successfully and reporting a healthy service after the rules update process.
+
+### Sysmon events in Wazuh Threat Hunting
+
+![Sysmon events in Wazuh Threat Hunting](../Evidence/sysmon-wazuh-threat-hunting-events.png)
+
+The screenshot shows Sysmon events in the Wazuh Threat Hunting interface, including Event ID 1 process-creation entries. The event list is evidence of visibility, not proof that every event represents malicious activity.
+
+Additional screenshots should be added only after checking them for personal identifiers, internal network details and credentials.

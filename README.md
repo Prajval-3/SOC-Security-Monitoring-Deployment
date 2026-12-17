@@ -12,7 +12,7 @@ A documented, multi-component security monitoring lab demonstrating how endpoint
 |---|---|---|
 | Wazuh | Central endpoint security monitoring, rule analysis and alert search | Manager/dashboard on Ubuntu VM; Windows and Kali agents have been connected |
 | Suricata | Network IDS inspection and event generation | Deployed on Kali Linux agent; Suricata-related events were searched in Wazuh |
-| Sysmon | Detailed Windows host telemetry | Sysmon-related process-creation alert was visible in Jira; exact config/event collection details should be confirmed from final screenshots |
+| Sysmon | Detailed Windows host telemetry | Wazuh agent configuration shows the Sysmon Operational event channel; Sysmon events, including Event ID 1 process creation, are visible in Wazuh Threat Hunting |
 | FIM / Syscheck | Detect file and directory changes | Kali agent monitoring produced file add/delete events in Wazuh |
 | Nmap | Authorized host/service discovery and controlled test traffic | Used in the lab to generate activity; Suricata-related Wazuh events were observed |
 | Jira Service Management | Track alerts as work items | Custom Wazuh integration created a test Jira issue; Wazuh alerts were also visible in Jira |
@@ -64,6 +64,7 @@ Examples are clearly labelled as examples. Replace no example with a claim of co
 - Wazuh manager/dashboard hosted on Ubuntu; Windows and Kali agents connected.
 - Suricata deployed on the Kali Linux agent; Suricata events were queried in Wazuh using `rule.groups:suricata`.
 - Wazuh Syscheck events were queried with `rule.groups:syscheck` and `agent.id:002`; observed file additions and deletions included `demo5.txt`, `demo2.txt`, `malware2.sh`, and temporary-file events.
+- Wazuh agent configuration for the Sysmon Operational channel was captured; Sysmon events including Event ID 1 process creation were visible in Wazuh Threat Hunting. The Wazuh manager/rules update screenshot showed a successful manager restart and healthy service.
 - Wazuh custom integration named `custom-jira` was tested and created Jira issue `OPS-1`; Jira also displayed Wazuh alert tickets, including a Sysmon process-creation event.
 - Nmap activity was used as controlled lab traffic and related Suricata events were observed.
 

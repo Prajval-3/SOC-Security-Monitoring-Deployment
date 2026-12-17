@@ -25,7 +25,7 @@ The image names above are examples, not files already uploaded. Keep all screens
 |---|---|
 | Wazuh | `wazuh-connected-agents.png`, `wazuh-alert-dashboard.png` |
 | Suricata | `suricata-service-status.png`, `suricata-eve-alert.png` |
-| Sysmon | `sysmon-service-status.png`, `sysmon-process-creation-event.png` |
+| Sysmon | `sysmon-wazuh-event-channel-config.png`, `sysmon-wazuh-manager-rules-update.png`, `sysmon-wazuh-threat-hunting-events.png` |
 | FIM | `fim-monitored-path-config.png`, `fim-file-added-event.png` |
 | Nmap | `nmap-scan-output.png`, `nmap-detected-alert.png` |
 | Jira | `jira-wazuh-alert-ticket.png`, `jira-integration-test-issue.png` |
