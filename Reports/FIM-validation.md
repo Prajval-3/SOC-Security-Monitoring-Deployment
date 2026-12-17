@@ -38,4 +38,4 @@ The events indicate that changes in monitored paths were detected and represente
 A Level 1 analyst can identify unexpected changes, validate approved maintenance, correlate changes with user/process activity and escalate unexplained changes on sensitive systems.
 
 ## Evidence
-Add sanitized configuration and dashboard screenshots under `Evidence/FIM/`.
+The sanitized Kali agent configuration screenshot is available at [`Evidence/fim-kali-agent-configuration.png`](../Evidence/fim-kali-agent-configuration.png). The file-change dashboard screenshot was withheld because it exposed the local home-folder username.
