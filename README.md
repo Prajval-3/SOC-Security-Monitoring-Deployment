@@ -66,9 +66,14 @@ Examples are clearly labelled as examples. Replace no example with a claim of co
 - Wazuh Syscheck events were queried with `rule.groups:syscheck` and `agent.id:002`; observed file additions and deletions included `demo5.txt`, `demo2.txt`, `malware2.sh`, and temporary-file events.
 - Wazuh agent configuration for the Sysmon Operational channel was captured; Sysmon events including Event ID 1 process creation were visible in Wazuh Threat Hunting. The Wazuh manager/rules update screenshot showed a successful manager restart and healthy service.
 - Wazuh custom integration named `custom-jira` was tested and created Jira issue `OPS-1`; Jira also displayed Wazuh alert tickets, including a Sysmon process-creation event.
-- Nmap activity was used as controlled lab traffic and related Suricata events were observed.
+- Nmap activity was used as controlled lab traffic and a Suricata signature labelled `NMAP SYN scan detected` was visible in Wazuh Discover.
+- Jira evidence includes the `OPS-1` integration test issue, a queue of Wazuh alert tickets, a Sysmon Event ID 1 ticket (rule `100503`, level `10`), and a ticket shown in the In Progress workflow column.
 
 **Not claimed as fully verified yet:** exact network topology/IPs, all Sysmon event-channel and configuration details, complete rule-tuning coverage, production-grade high availability, and a full end-to-end alert lifecycle with documented analyst closure.
+
+## Evidence highlights
+
+Selected screenshots are embedded in the technology READMEs and stored once in [`Evidence/`](Evidence/README.md). The evidence includes a two-active-agent Wazuh overview, a Windows CIS assessment baseline, Suricata EVE statistics and Wazuh network events, an Nmap SYN-scan detection, FIM configuration and file-change events, Sysmon event collection, and Jira ticketing evidence.
 
 ## Safety, privacy and authorization
 
@@ -76,7 +81,7 @@ Examples are clearly labelled as examples. Replace no example with a claim of co
 - Do not publish API tokens, passwords, private email addresses, tenant secrets, session cookies, or unredacted credential dialogs.
 - Use placeholders such as `JIRA_BASE_URL`, `JIRA_USER_EMAIL`, and `JIRA_API_TOKEN` in public examples.
 - Do not commit secrets to Git. Rotate any credential that may have been exposed.
-- Sanitize screenshots before uploading; check browser bars, URLs, usernames, IPs, tokens, and notification previews.
+- Sanitize screenshots before uploading; check browser bars, URLs, usernames, IPs, tokens, and notification previews. A few selected screenshots intentionally retain the user's own name and private lab IP addresses; no API token or credential-bearing script is included in the current evidence set.
 
 ## Disclaimer
 
