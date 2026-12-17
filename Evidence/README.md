@@ -18,6 +18,7 @@ All original evidence screenshots are stored directly in this single folder. The
 - The screenshots are genuine lab evidence copied from the user's integration repository.
 - Private RFC1918 addresses are visible in some network-event screenshots; these are lab-network addresses, not public routable addresses.
 - The user's own name is visible in Jira reporter fields and is retained as attribution at the user's direction.
+- The Atlassian workspace hostname is visible in some Jira ticket screenshots. It is a workspace identifier, not an API credential; the user authorized these original screenshots to be transferred as-is. It can be obscured in a later image-editing pass if preferred.
 - No API-token creation dialog or credential-bearing Python script is included in the current evidence set.
 - The Windows endpoint hostname shown in inventory evidence is the user's own lab machine, as confirmed by the user. The screenshot with a hardware serial number is not included.
 
