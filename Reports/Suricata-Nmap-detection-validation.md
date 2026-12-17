@@ -7,34 +7,28 @@ Record the observed lab evidence that Suricata network telemetry was collected b
 ## Lab context
 
 - Wazuh manager/dashboard: Ubuntu VM.
-- Wazuh agent and Suricata sensor: Kali Linux VM (agent ID `002`, displayed as `Linux1`).
+- Wazuh agent and Suricata sensor: Kali Linux VM.
 - Nmap activity: performed from the same Kali Linux VM, according to the user's lab notes.
 - SIEM query shown in the evidence: `rule.groups:suricata`.
 
 ## Observed evidence
 
-The Wazuh Discover screenshot shows a Suricata event with the signature **NMAP SYN scan detected**. The visible event fields include:
+The lab review identified a Suricata event with the signature **NMAP SYN scan detected** in Wazuh Discover. Private source/destination addresses, ports, and exact timestamps are intentionally omitted from this public report.
 
 | Field | Observed value |
 |---|---|
 | Agent name | `Linux1` |
-| Agent ID | `002` |
 | Manager name | `ubuntu` |
 | Rule group filter | `suricata` |
 | Alert severity | `3` |
 | Event signature | `NMAP SYN scan detected` |
 | Protocol | TCP |
-| Source address | `192.168.0.103` (private lab address) |
-| Destination address | `192.168.0.102` (private lab address) |
-| Source port | `35426` |
-| Destination port | `1082` |
-| Visible event timestamp | `2026-12-04 20:03:59.592` |
 
 A separate Wazuh Discover view filtered with `rule.groups:suricata` showed nine events in its selected time range, including ICMP-related telemetry. A Kali terminal screenshot showed inspection of `/var/log/suricata/eve.json` and a Suricata statistics record.
 
 ## Interpretation
 
-The retained screenshots support that Suricata produced EVE JSON telemetry, that Suricata-related events reached the Wazuh search interface, and that a signature labelled Nmap SYN scan was present in the indexed event data.
+The reviewed lab evidence supported that Suricata produced EVE JSON telemetry, that Suricata-related events reached the Wazuh search interface, and that a signature labelled Nmap SYN scan was present in the indexed event data. The dashboard screenshot was removed from the public repository because it displayed private lab IP addresses.
 
 ## Limitations
 
@@ -49,6 +43,6 @@ An analyst should validate whether the scan was authorized, identify the source 
 
 ## Evidence
 
-- [Nmap SYN scan detection in Wazuh](../Evidence/nmap-suricata-wazuh-syn-scan-alert.png)
-- [Suricata-related network events in Wazuh](../Evidence/suricata-wazuh-network-events.png)
 - [Suricata EVE JSON statistics](../Evidence/suricata-eve-json-statistics.png)
+
+The network-event screenshots are withheld because they display private lab IP addresses.
