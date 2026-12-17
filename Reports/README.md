@@ -6,10 +6,7 @@ Reports convert an alert or screenshot into a repeatable technical record. Each 
 
 - [FIM validation](FIM-validation.md) — observed Syscheck file-change events on the Kali Linux agent.
 - [Jira integration validation](Jira-integration-validation.md) — custom Wazuh integration and confirmed test issue creation.
-
-## Planned report
-
-- Suricata/Nmap detection validation — add after reviewing the exact scan screenshot, target scope, timestamp and matching Suricata/Wazuh event. Do not reconstruct command details from memory.
+- [Suricata/Nmap detection validation](Suricata-Nmap-detection-validation.md) — observed Nmap SYN-scan signature in Suricata events indexed in Wazuh.
 
 ## Report quality standard
 
