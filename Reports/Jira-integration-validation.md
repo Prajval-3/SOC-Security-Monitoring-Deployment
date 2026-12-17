@@ -30,4 +30,4 @@ The original screenshots/script included authentication-related material. Do not
 Automatic ticket creation can provide ownership, traceability and a place to record triage. An analyst must still validate the alert, add context, assign it appropriately and follow incident-response procedures.
 
 ## Evidence
-The current evidence set includes the redacted Wazuh integration configuration, Jira test issue `OPS-1`, a queue showing Wazuh alert tickets, a Sysmon Event ID 1 ticket detail view, and a Jira workflow board screenshot. The user's own name is retained in reporter fields as attribution. The API-token creation dialog and credential-bearing Python script are excluded.
+Jira screenshots are intentionally withheld from the public repository because they exposed the account holder's name and private Atlassian workspace identifier. The API-token creation dialog and credential-bearing Python script are also excluded. The test result remains documented here without publishing account-specific screenshots.
