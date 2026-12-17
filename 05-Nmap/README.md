@@ -101,12 +101,6 @@ A scan from the same VM as the sensor may not represent a real network perimeter
 
 This lab links network reconnaissance concepts to IDS visibility and SIEM investigation. It reinforces that detection depends on network position and that scanning must be authorized and carefully scoped.
 
-## 21. Evidence gallery
+## 21. Evidence and privacy
 
-### Nmap SYN scan detected by Suricata and surfaced in Wazuh
-
-![Nmap SYN scan detection in Wazuh](../Evidence/nmap-suricata-wazuh-syn-scan-alert.png)
-
-The Wazuh Discover screenshot is filtered by `rule.groups:suricata` and shows the signature **NMAP SYN scan detected**. The event fields identify the Kali Linux agent (ID `002`) and show source/destination details for the lab traffic. The screenshot records the observed detection; it does not establish that every scan type or target would be detected.
-
-**Scope note:** Nmap and Suricata were run on the same Kali Linux lab VM, according to the lab notes. This is a controlled local experiment and is not equivalent to testing a separate network sensor against an independent attacker host.
+The Nmap-to-Suricata detection result is described in [`Reports/Suricata-Nmap-detection-validation.md`](../Reports/Suricata-Nmap-detection-validation.md). The original dashboard screenshot was withheld because it displayed private lab IP addresses. No private address values are published in this repository.
