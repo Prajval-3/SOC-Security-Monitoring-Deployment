@@ -104,18 +104,6 @@ FIM can generate noise on frequently changing directories and may not identify t
 
 The lab demonstrates Syscheck configuration concepts, file-change monitoring, dashboard filtering and evidence interpretation. It also shows the difference between detecting a change and proving that the change was malicious.
 
-## 21. Evidence gallery
+## 21. Evidence and privacy
 
-The following original lab screenshots were selected from the integration evidence repository and copied into the central `Evidence/` folder.
-
-### Kali Linux Wazuh agent FIM configuration
-
-![FIM configuration on Kali Linux agent](../Evidence/fim-kali-agent-configuration.png)
-
-This screenshot shows Syscheck enabled, a 12-hour scan interval (`43200` seconds), scan-on-start, new-file alerts, and monitored directories including the lab FIM directory and `/var/www`. It is evidence of the displayed configuration, not a guarantee that every directory or FIM capability was covered.
-
-### File-change events in Wazuh
-
-![Wazuh FIM file-change events](../Evidence/fim-wazuh-file-change-alerts.png)
-
-The Wazuh File Integrity Monitoring Events view is filtered for `rule.groups:syscheck` and agent ID `002` (Linux1). The visible events include files added and deleted, demonstrating that file-change telemetry reached the Wazuh dashboard during the selected time range.
+The sanitized Kali agent FIM configuration screenshot is stored in the central [`Evidence/`](../Evidence/README.md) folder. The file-change event screenshot was withheld because it displayed the local home-folder username. The observed results and limitations remain documented in [`Reports/FIM-validation.md`](../Reports/FIM-validation.md).
