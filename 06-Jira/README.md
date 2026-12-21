@@ -133,3 +133,8 @@ The integration demonstrates how alert JSON can be transformed into a ticketing 
 ## 21. Evidence and privacy
 
 The Jira integration test and alert-to-ticket workflow are documented above and in [`Reports/Jira-integration-validation.md`](../Reports/Jira-integration-validation.md). Jira screenshots are intentionally not published because they exposed the account holder's name and private Atlassian workspace identifier. The API-token creation dialog and credential-bearing Python script are also excluded.
+
+
+## Testing status of the reconstructed example
+
+I checked the extracted description-building logic with a sample alert object. The syntax parse and sample-field assertions passed. I did not run the complete script, send an HTTP request, authenticate to Jira, or create a live ticket with this reconstructed file. It remains unverified and must not be described as a working integration until those tests are completed safely.
