@@ -37,24 +37,32 @@ The custom integration was tested. A Jira issue titled “Test Jira API connecti
 
 The integration configuration identifies the integration name, alert format, minimum alert level and script location/arguments as supported by the installed Wazuh version. The Python script must parse JSON defensively, map only necessary fields, handle missing values, use secure authentication and log errors without printing secrets.
 
-## 8. Commands and safe code examples
+## 8. Configuration and Python script
 
-Do not publish or reuse the original raw script if it contains an API token, email address or private Jira tenant URL. A safe conceptual example is:
+The configuration screenshot shows the integration name `custom-jira`, JSON alert format, and level threshold `3`. The private Jira tenant address is not reproduced.
 
-```python
-import os
-import requests
+A sanitized version of the configuration shape is:
 
-jira_base_url = os.environ["JIRA_BASE_URL"]
-jira_user = os.environ["JIRA_USER_EMAIL"]
-jira_token = os.environ["JIRA_API_TOKEN"]
-
-# Build the issue payload from validated alert fields.
-# Keep project key and issue type in non-secret configuration.
-# Send the request over HTTPS and handle non-success responses.
+```xml
+<integration>
+  <name>custom-jira</name>
+  <hook_url>https://YOUR-SITE.atlassian.net/rest/api/2/issue</hook_url>
+  <alert_format>json</alert_format>
+  <level>3</level>
+</integration>
 ```
 
-The example intentionally omits a complete live request and real project values. Store secrets in a protected environment or secret manager, never in a public repository.
+The original Python screenshot shows the script reading an alert JSON file, preparing a Jira issue with the project key `OPS` and issue type `Service request`, then submitting it with an HTTP POST request. The public-safe example is in [`wazuh_to_jira.py`](wazuh_to_jira.py). It follows that visible flow but uses environment variables for the Jira email, API token and issue endpoint. It is a sanitized example reconstructed from the screenshot, not a byte-for-byte copy of the original script.
+
+Set these values in the environment used to run the integration:
+
+- `JIRA_USER_EMAIL`
+- `JIRA_API_TOKEN`
+- `JIRA_ISSUE_URL`
+- Optional: `JIRA_PROJECT_KEY` (defaults to `OPS`)
+- Optional: `JIRA_ISSUE_TYPE` (defaults to `Service request`)
+
+Do not place real credentials or the private tenant URL in the script or public configuration.
 
 ## 9. Data flow and authentication
 
@@ -74,7 +82,9 @@ The recorded integration was named `custom-jira`, used JSON alert format and sho
 
 ## 13. Results and observations
 
-Jira contained the test issue and additional Wazuh alert tickets. One visible example was a Sysmon Event ID 1 process-creation alert, rule ID 100503, associated with an endpoint agent. The actual command line and sensitive account fields should be omitted from public screenshots unless reviewed and redacted.
+Jira contained the test issue and additional Wazuh alert tickets. One visible Jira ticket (issue `OPS-1015`) contains a Sysmon Event ID 1 process-creation alert with rule ID `100503`, level `10`, and agent ID `001`. The ticket screenshot also exposes the private Jira tenant and account holder's name, so it is not included in the public evidence set.
+
+**Rule provenance:** the available screenshot proves that rule ID `100503` appeared in the alert. It does not show the rule definition or establish who wrote it. Do not describe this as a personally authored custom rule unless the matching rule file and its source are checked. A separate lab screenshot shows a command downloading a SOCFortress rules script; that alone is not enough to attribute rule `100503` to that script.
 
 ## 14. Enterprise applications
 
