@@ -70,7 +70,7 @@ Examples are clearly labelled as examples. Replace no example with a claim of co
 - Wazuh Security Configuration Assessment displayed the CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0 results. The screenshot showed 123 passed, 349 failed and 10 not applicable checks (26% score); two failed password-policy checks are documented separately. This is a configuration-compliance result, not evidence of compromise.
 - Jira evidence includes the `OPS-1` integration test issue, a queue of Wazuh alert tickets, a Sysmon Event ID 1 ticket (rule `100503`, level `10`), and a ticket shown in the In Progress workflow column.
 
-**Not claimed as fully verified yet:** exact network topology/IPs, all Sysmon event-channel and configuration details, complete rule-tuning coverage, production-grade high availability, and a full end-to-end alert lifecycle with documented analyst closure.
+**Not claimed as fully verified yet:** exact network topology/IPs, all Sysmon event-channel and configuration details, the authorship/source of rule ID `100503`, complete rule-tuning coverage, production-grade high availability, and a full end-to-end alert lifecycle with documented analyst closure.
 
 ## Evidence highlights
 
