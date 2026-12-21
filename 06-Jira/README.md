@@ -2,7 +2,7 @@
 
 ## 1. Project overview
 
-This section documents the custom integration used to pass selected Wazuh alerts to Jira Service Management. The integration was tested and created Jira issue `OPS-1`, titled “Test Jira API connection from Wazuh”. Jira also displayed Wazuh alert tickets, including a Sysmon Event ID 1 process-creation alert.
+This section documents the custom integration used to pass selected Wazuh alerts to Jira Service Management. The original lab screenshots show Jira issue `OPS-1`, titled “Test Jira API connection from Wazuh”, and additional Wazuh alert tickets. The Python example currently in this repository was reconstructed from a screenshot and has not been tested in this pass.
 
 ## 2. Introduction
 
@@ -31,7 +31,7 @@ The Wazuh manager and integration configuration were on Ubuntu. The custom integ
 
 ## 6. Deployment and validation
 
-The custom integration was tested. A Jira issue titled “Test Jira API connection from Wazuh” was created with key `OPS-1`. Jira also displayed Wazuh-generated alert tickets, including a Sysmon Event ID 1 process-creation alert. This documents successful ticket creation, not a guarantee that every alert type or failure condition is handled.
+The original lab screenshot shows a test issue titled “Test Jira API connection from Wazuh” with key `OPS-1`, and other Wazuh alert tickets. This is historical screenshot evidence; it does not validate the reconstructed Python example currently stored here.
 
 ## 7. Configuration concepts
 
@@ -87,7 +87,7 @@ A minimum alert level reduces low-priority ticket noise but can also exclude use
 
 ## 12. Practical implementation
 
-The recorded integration was named `custom-jira`, used JSON alert format and showed a level threshold of 3. The Python integration parsed alert JSON and submitted an issue-creation request. Test issue `OPS-1` confirmed that the API connection and issue creation worked for the test case.
+The original configuration screenshot shows integration name `custom-jira`, JSON alert format and a level threshold of 3. The screenshot of issue `OPS-1` records a test issue in Jira. The reconstructed script has not been tested and is not represented as working.
 
 ## 13. Results and observations
 
