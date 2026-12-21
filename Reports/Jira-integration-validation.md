@@ -13,7 +13,9 @@ Validate that the custom Wazuh integration can submit alert information to Jira 
 Private endpoint, email and authentication values are intentionally omitted.
 
 ## Test result
-The integration test created Jira issue `OPS-1`, titled “Test Jira API connection from Wazuh”. Jira also displayed Wazuh alert tickets, including a Sysmon Event ID 1 process-creation alert (rule ID 100503 in the previously observed view).
+The integration test created Jira issue `OPS-1`, titled “Test Jira API connection from Wazuh”. A separate ticket screenshot shows issue `OPS-1015` for a Sysmon Event ID 1 process-creation alert, with rule ID `100503`, level `10`, and agent ID `001`. Its timestamp in the ticket was `2026-12-09T13:53:35.157+0000`. The private Jira tenant and account details are not reproduced.
+
+The screenshot confirms that rule ID `100503` appeared in the alert payload. It does not include the rule definition or show who authored it, so this portfolio does not claim that the rule was personally written.
 
 ## Technical interpretation
 The test confirms that the tested integration path authenticated and created an issue for that test case. It does not prove every alert payload, failure mode, duplicate condition or update workflow is handled.
