@@ -64,6 +64,15 @@ Set these values in the environment used to run the integration:
 
 Do not place real credentials or the private tenant URL in the script or public configuration.
 
+The placeholder names are also listed in [`.env.example`](.env.example). The local `.env` file is ignored by Git; do not commit it. The script requires the Python `requests` package and can be called with an alert JSON file, for example:
+
+```bash
+python3 -m pip install requests
+python3 wazuh_to_jira.py /path/to/alert.json
+```
+
+This command is an example of how the sanitized script accepts an alert file; it is not a claim that this public example was executed in the lab.
+
 ## 9. Data flow and authentication
 
 Wazuh passes alert data to the integration script. The script extracts fields needed for triage, constructs a Jira issue payload and authenticates to the REST API. Authentication should use a dedicated account/token with minimum necessary project permissions. Never hardcode a token in source code or print it in logs.
