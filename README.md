@@ -4,7 +4,7 @@
 
 A documented, multi-component security monitoring lab demonstrating how endpoint telemetry, network detection, file integrity monitoring, controlled reconnaissance testing, SIEM analysis, and incident-workflow ticketing fit together.
 
-> **Evidence standard:** This repository distinguishes verified lab observations from general technical explanation. A tool's capabilities described below do not imply every capability was configured or tested in this lab. Screenshots will be added to the relevant evidence locations after review and sanitization.
+> **Evidence standard:** I have kept the write-ups tied to the lab screenshots and notes. General tool explanations are labelled as background, not as proof that every feature was configured. Selected sanitized screenshots are in `Evidence/`; screenshots that expose account or workspace details are not published.
 
 ## Project at a glance
 
