@@ -25,7 +25,7 @@ A hash change proves file content changed; it does not by itself prove malicious
 
 ## 5. Architecture and environment
 
-FIM was configured on the Kali Linux Wazuh agent. The Wazuh manager/dashboard was on Ubuntu. The available configuration screenshot showed Syscheck enabled, a frequency of 43200 seconds (12 hours), scan-on-start enabled, alert-new-files enabled, and monitored paths including a Desktop folder and `/var/www`. A lab path was also shown with real-time monitoring. Confirm exact path spelling and options from the final redacted configuration before publishing screenshots.
+FIM was configured on the Kali Linux Wazuh agent, with the Wazuh manager/dashboard on Ubuntu. The configuration screenshot shows Syscheck enabled, a frequency of 43200 seconds (12 hours), scan-on-start enabled and alert-new-files enabled. The visible monitored paths include `/home/kali/Desktop/fim`, `/var/www` and `/tmp`, with real-time monitoring shown for these entries. The lab directory and `/tmp` entries also show `check_all="yes"` and `report_changes="yes"`.
 
 ## 6. Deployment in this lab
 
