@@ -1,8 +1,11 @@
 # SOC Security Monitoring & Deployment Lab
 
+> **Portfolio consolidation:** Verified short-form notes for Sysmon, File Integrity Monitoring, Jira ticketing and the Windows CIS assessment have been added to the main [SOC Analyst Home Lab](https://github.com/Prajval-3/SOC-Analyst-Home-Lab). This repository is retained as an archive/reference; it has not been deleted or made private. Sensitive screenshots have not been copied into the main repository until they can be re-inspected.
+
+
 [![Platform](https://img.shields.io/badge/Platform-Home%20Lab-blue)]() [![Focus](https://img.shields.io/badge/Focus-SOC%20Monitoring-red)]() [![Tools](https://img.shields.io/badge/Tools-Wazuh%20%7C%20Suricata%20%7C%20Sysmon%20%7C%20Jira-informational)]()
 
-A documented, multi-component security monitoring lab demonstrating how endpoint telemetry, network detection, file integrity monitoring, controlled reconnaissance testing, SIEM analysis, and incident-workflow ticketing fit together.
+A reference repository for a multi-component security monitoring lab. The recruiter-facing short-form project notes are consolidated in the main SOC Analyst Home Lab.
 
 > **Evidence standard:** I have kept the write-ups tied to the lab screenshots and notes. General tool explanations are labelled as background, not as proof that every feature was configured. Selected sanitized screenshots are in `Evidence/`; screenshots that expose account or workspace details are not published.
 
